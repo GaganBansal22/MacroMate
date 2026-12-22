@@ -1,0 +1,28 @@
+# ── Secrets ──────────────────────────────────────────────────────────────────
+# .env files in any subdirectory are already caught by backend/.gitignore,
+# but this root-level rule acts as a safety net across the whole repo.
+.env
+.env.*
+!.env.example
+
+# ── OS artefacts ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor / IDE ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Scratch / temp files ─────────────────────────────────────────────────────
+*.tmp
+*.bak
+response.txt

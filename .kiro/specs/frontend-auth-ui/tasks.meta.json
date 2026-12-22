@@ -1,0 +1,538 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Remove the `token` field from `AuthResponse`; keep only `name` and `email`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942900287
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797942922693
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950279127
+      }
+    ],
+    "2.1 In the `register` handler, build a `ResponseCookie` named `jwt` with `HttpOnly`, `Secure=false` (dev), `SameSite=Strict`, `Path=/`, and `Max-Age` from `jwt.expiration.ms`; add it to the response via `HttpServletResponse.addHeader(\"Set-Cookie\", ...)`; return `AuthResponse` body without the token": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901037
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950362853
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952351567
+      }
+    ],
+    "2.2 Apply the same cookie logic to the `login` handler": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901149
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952359797
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952394560
+      }
+    ],
+    "2.3 Add `POST /api/auth/logout` handler: build a `ResponseCookie` with `Max-Age=0` to clear the `jwt` cookie; return 200": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901219
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950366080
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952342641
+      }
+    ],
+    "2.4 Add `GET /api/auth/me` handler: read the authenticated principal from `SecurityContextHolder`, return `AuthResponse` body with `name` and `email`; Spring Security will return 401 automatically if the cookie is absent or invalid": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901292
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950370866
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952339683
+      }
+    ],
+    "3.1 Replace the `Authorization` header extraction with cookie extraction: iterate `request.getCookies()`, find the cookie named `jwt`, and use its value as the token; skip the filter if no such cookie exists": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901398
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950374868
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952336107
+      }
+    ],
+    "4.1 Add a `CorsConfigurationSource` bean: allow origin `http://localhost:5173`, all standard methods, all headers, and `allowCredentials(true)`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901464
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952401892
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952769443
+      }
+    ],
+    "4.2 Replace `.cors(AbstractHttpConfigurer::disable)` with `.cors(cors -> cors.configurationSource(corsConfigurationSource()))`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901542
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952404944
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952776502
+      }
+    ],
+    "4.3 Replace `.csrf(AbstractHttpConfigurer::disable)` with `CookieCsrfTokenRepository.withHttpOnlyFalse()` and add `.ignoringRequestMatchers(\"/api/auth/register\", \"/api/auth/login\")`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901607
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952409249
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952764032
+      }
+    ],
+    "4.4 Add `/api/auth/logout` and `/api/auth/me` to the `permitAll` / `authenticated` rules respectively": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901696
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952414084
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952779581
+      }
+    ],
+    "5.1 Run `npm create vite@latest frontend -- --template react` at the workspace root": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901840
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797942925580
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950281700
+      }
+    ],
+    "5.2 Install dependencies: `react-router-dom`, `axios`, `js-cookie`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901903
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950287018
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950344900
+      }
+    ],
+    "5.3 Configure the Vite dev-server proxy in `vite.config.js`: `/api` → `http://localhost:8080` with `changeOrigin: true`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942901965
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950290269
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950347852
+      }
+    ],
+    "5.4 Delete Vite boilerplate (default `App.css` contents, logo assets, counter component)": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902042
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950294544
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950351002
+      }
+    ],
+    "6.1 Create `src/api/authApi.js`: axios instance with `withCredentials: true`; request interceptor reads `XSRF-TOKEN` cookie via `js-cookie` and sets `X-XSRF-TOKEN` header on POST/PUT/DELETE; export `register`, `login`, `logout`, `getMe` functions": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902156
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950381665
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952347900
+      }
+    ],
+    "7.1 Create `src/context/AuthContext.jsx`; state shape: `{ user: null | { name, email }, loading: true }`; on mount call `getMe()` — on success set `user`, on 401 leave `user` as null; in both cases set `loading = false`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902223
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952422309
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952773707
+      }
+    ],
+    "7.2 Implement `setUser(data)` to populate user after login/register": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902288
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952783305
+      }
+    ],
+    "7.3 Implement `clearUser()` to null out user after logout": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902355
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952786117
+      }
+    ],
+    "7.4 Wrap `<App>` in `<AuthProvider>` inside `main.jsx`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902427
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952789191
+      }
+    ],
+    "8.1 Set up `BrowserRouter` with two routes in `App.jsx`: `/` → `AuthPage`, `/home` → `ProtectedRoute` wrapping `HomePage`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902546
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952797999
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952818083
+      }
+    ],
+    "8.2 Create `src/components/ProtectedRoute.jsx`: while `loading` is `true` render nothing; once `false`, render child if `user` is set, otherwise `<Navigate to=\"/\" />`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902605
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952804058
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952815156
+      }
+    ],
+    "9.1 Create `src/pages/AuthPage.jsx` with a tab switcher defaulting to Login": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902671
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952827643
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956630999
+      }
+    ],
+    "9.2 Create `src/components/LoginForm.jsx`: on submit call `login()`, then `setUser(response.data)`, navigate to `/home`; display `error.response.data.message` on failure": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902731
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952833279
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956636281
+      }
+    ],
+    "9.3 Create `src/components/RegisterForm.jsx`: validate password ≥ 8 chars before submit; on success call `register()`, then `setUser(response.data)`, navigate to `/home`; display error on failure": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902831
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952837774
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952864394
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956596718
+      }
+    ],
+    "10.1 Create `src/pages/HomePage.jsx` displaying \"Welcome, {name}\" from Auth Context and a Logout button": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902933
+      },
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952842779
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956640063
+      }
+    ],
+    "10.2 Logout button: call `logout()`, then `clearUser()`, navigate to `/`": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942902998
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956600239
+      }
+    ],
+    "11.1 Start backend (`mvnw spring-boot:run`) and frontend (`npm run dev`) simultaneously": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942903062
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956666559
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956762358
+      }
+    ],
+    "11.2 Manually run all eight scenarios from the design Testing Strategy; verify the `jwt` cookie has the `HttpOnly` flag in DevTools and that `document.cookie` does not expose it; verify `XSRF-TOKEN` is present and readable": [
+      {
+        "executionId": "0ab32e80-c097-4827-a2a0-d5e19391862f",
+        "chatSessionId": "sess_6a8ce2ad-87c8-4548-a000-96f1d76390ff",
+        "timestamp": 1797942903132
+      },
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956766432
+      }
+    ],
+    "1. Backend — update `AuthResponse` DTO": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950279204
+      }
+    ],
+    "5. Frontend — scaffold React + Vite project": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797950351074
+      }
+    ],
+    "3. Backend — update `JwtAuthFilter` to read from cookie": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952336201
+      }
+    ],
+    "6. Frontend — Auth API layer": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952347994
+      }
+    ],
+    "2. Backend — cookie-based token issuance in `AuthController`": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952394671
+      }
+    ],
+    "4. Backend — configure CORS and CSRF in `SecurityConfig`": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952779681
+      }
+    ],
+    "7. Frontend — Auth Context and session restore": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952789265
+      }
+    ],
+    "8. Frontend — routing and protected route": [
+      {
+        "executionId": "d00e3f21-426a-4242-a39f-c89036b6f6f6",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797952818160
+      }
+    ],
+    "9. Frontend — Auth Page and forms": [
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956636423
+      }
+    ],
+    "10. Frontend — Home Page": [
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956640189
+      }
+    ],
+    "11. Smoke-test checkpoint": [
+      {
+        "executionId": "0c8f0f37-0425-46a4-81ab-f629ba4cf4e8",
+        "chatSessionId": "sess_9ba9056d-fc80-4580-ad2d-6bad4327541a",
+        "timestamp": 1797956766580
+      }
+    ]
+  }
+}
