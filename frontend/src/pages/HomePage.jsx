@@ -26,7 +26,6 @@ function HomePage() {
     <div className="home-page">
       {/* user.name comes from the backend via AuthContext */}
       <h1>Welcome, {user?.name}!</h1>
-      <p>You're logged in as {user?.email}</p>
       <button onClick={handleLogout}>Logout</button>
     </div>
   );

@@ -1,11 +1,9 @@
 package com.macromate.backend.service;
 
-import com.macromate.backend.dto.AuthResponse;
 import com.macromate.backend.dto.LoginRequest;
 import com.macromate.backend.dto.RegisterRequest;
 import com.macromate.backend.exception.EmailAlreadyInUseException;
 import com.macromate.backend.exception.InvalidCredentialsException;
-import com.macromate.backend.exception.ResourceNotFoundException;
 import com.macromate.backend.model.User;
 import com.macromate.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -41,12 +39,6 @@ public class AuthService {
         return userRepository.save(user);
     }
 
-    // Kept for backward compatibility — delegates to registerUser
-    public AuthResponse register(RegisterRequest request) {
-        User user = registerUser(request);
-        return new AuthResponse(user.getEmail(), user.getName());
-    }
-
     // Returns the User entity so the controller can generate a token and set the cookie
     public User loginUser(LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
@@ -59,23 +51,5 @@ public class AuthService {
         }
 
         return user;
-    }
-
-    // Kept for backward compatibility — delegates to loginUser
-    public AuthResponse login(LoginRequest request) {
-        User user = loginUser(request);
-        return new AuthResponse(user.getEmail(), user.getName());
-    }
-
-    // Called by GET /api/auth/me after JwtAuthFilter has already validated the token.
-    // The filter stores the full User document as the SecurityContext principal, so
-    // the controller extracts the user ID from there and passes it in here.
-    // Throws ResourceNotFoundException if the ID no longer exists in the database
-    // (edge case: user was deleted after their token was issued).
-    public AuthResponse getCurrentUser(String userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User", userId));
-
-        return new AuthResponse(user.getEmail(), user.getName());
     }
 }

@@ -16,7 +16,7 @@ function LoginForm() {
 
     try {
       const response = await login(email, password);
-      // Backend returns { name, email } in the body; JWT is in the cookie (not here)
+      // Backend returns the name as a plain string; JWT is in the cookie (not here)
       setUser(response.data);
       navigate('/home');
     } catch (err) {

@@ -1,12 +1,12 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { getMe } from '../api/authApi';
 
-// AuthContext holds the current user (name + email) and a loading flag.
+// AuthContext holds the current user (name) and a loading flag.
 // No token ever lives in here — the JWT is in an HttpOnly cookie, invisible to JS.
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  // user is null when logged out, { name, email } when logged in
+  // user is null when logged out, { name } when logged in
   const [user, setUserState] = useState(null);
   // loading starts true so ProtectedRoute waits for the /me check before deciding
   const [loading, setLoading] = useState(true);
@@ -16,7 +16,9 @@ export function AuthProvider({ children }) {
     // The jwt cookie is sent automatically by the browser — we don't touch it here.
     getMe()
       .then(response => {
-        setUserState(response.data);  // { name, email }
+        // Backend returns the name as a plain string — wrap it into an object
+        // so the rest of the app can consistently read user.name
+        setUserState({ name: response.data });
       })
       .catch(() => {
         // 401 = no session. Silently leave user as null — no error message needed.
@@ -28,8 +30,9 @@ export function AuthProvider({ children }) {
       });
   }, []); // empty deps = run once on mount only
 
-  // Called after login or register succeeds — populates the user from the response body
-  const setUser = (data) => setUserState(data);
+  // Called after login or register succeeds — wraps the name string into { name }
+  // so components can read user.name consistently
+  const setUser = (name) => setUserState({ name });
 
   // Called after logout succeeds — wipes user, triggering ProtectedRoute to redirect
   const clearUser = () => setUserState(null);

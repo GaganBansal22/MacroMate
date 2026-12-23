@@ -36,7 +36,7 @@ api.interceptors.request.use(config => {
 // and the backend sees a same-host request. This avoids complex CORS pre-flight
 // handling during development while keeping the production URL paths identical.
 
-// Registers a new user. Returns { name, email } in the response body.
+// Registers a new user. Returns the user's name as a plain string in the response body.
 // The backend also sets the jwt HttpOnly cookie in the Set-Cookie response header.
 export const register = (name, email, password) =>
   api.post('/api/auth/register', { name, email, password });
@@ -51,7 +51,7 @@ export const logout = () =>
   api.post('/api/auth/logout');
 
 // Checks whether the current browser session is authenticated.
-// The backend reads the jwt cookie, validates it, and returns { name, email }.
+// The backend reads the jwt cookie, validates it, and returns the user's name as a plain string.
 // Returns 401 if the cookie is absent or expired — used on app load to restore state.
 export const getMe = () =>
   api.get('/api/auth/me');

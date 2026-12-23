@@ -38,9 +38,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        // Find the cookie named "jwt"; returns null if not present
+        // Find the cookie named "MacroMate"; returns null if not present
         String token = Arrays.stream(cookies)
-                .filter(c -> "jwt".equals(c.getName()))
+                .filter(c -> "MacroMate".equals(c.getName()))
                 .map(Cookie::getValue)
                 .findFirst()
                 .orElse(null);

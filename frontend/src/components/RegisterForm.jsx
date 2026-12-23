@@ -24,7 +24,7 @@ function RegisterForm() {
 
     try {
       const response = await register(name, email, password);
-      // Backend returns { name, email }; JWT is in the HttpOnly cookie
+      // Backend returns the name as a plain string; JWT is in the HttpOnly cookie
       setUser(response.data);
       navigate('/home');
     } catch (err) {
